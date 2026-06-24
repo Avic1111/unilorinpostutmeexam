@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#060810">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UNILORIN CBT">
+<meta name="description" content="UNILORIN Post-UTME Hard Practice Test by Avic">
+<link rel="manifest" href="data:application/json,{%22name%22:%22UNILORIN%20Post-UTME%22,%22short_name%22:%22UnilorinCBT%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23060810%22,%22theme_color%22:%22%23060810%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%253Csvg%2520xmlns%3D%2527http://www.w3.org/2000/svg%2527%2520viewBox%3D%25270%25200%2520512%2520512%2527%253E%253Crect%2520width%3D%2527512%2527%2520height%3D%2527512%2527%2520fill%3D%2527%2523060810%2527/%253E%253Ctext%2520x%3D%2527256%2527%2520y%3D%2527320%2527%2520font-size%3D%2527280%2527%2520text-anchor%3D%2527middle%2527%2520fill%3D%2527%2523c8a84b%2527%253E%25F0%259F%258E%2593%253C/text%253E%253C/svg%253E%22,%22sizes%22:%22512x512%22,%22type%22:%22image/svg+xml%22}]}">
+<title>UNILORIN Post-UTME | Hard Mode CBT</title>
+<style>
+:root{
+  --bg:#060810;--card:#0d1520;--panel:#0a1018;--border:#1a2d42;
+  --gold:#c8a84b;--green:#16a34a;--red:#dc2626;--blue:#3b82f6;
+  --text:#dce8f4;--dim:#5a728a;--correct:#22c55e;--wrong:#ef4444;
+  --eng:#3b82f6;--mat:#f59e0b;--sci:#10b981;--gk:#a78bfa;--wa:#25D366;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);
+  font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;
+  -webkit-font-smoothing:antialiased}
+.screen{display:none}
+.screen.active{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:100vh;padding:20px}
+
+/* ── INSTALL BANNER ── */
+.install-bar{width:100%;max-width:450px;background:#0a1e10;border:1px solid #1a4a20;
+  border-radius:10px;padding:11px 14px;display:flex;align-items:center;
+  justify-content:space-between;margin-bottom:16px;gap:10px}
+.install-bar .itxt{font-size:.78rem;color:#4a9a5a;line-height:1.45}
+.install-bar .itxt strong{color:#22c55e;display:block;margin-bottom:2px}
+.ibtn{background:#16a34a;color:#fff;border:none;border-radius:7px;
+  padding:8px 14px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+
+/* ── BRAND ── */
+.brand{text-align:center;margin-bottom:20px}
+.brand h1{font-size:2rem;font-weight:900;color:var(--gold);letter-spacing:4px}
+.brand p{font-size:.8rem;color:var(--dim);letter-spacing:3px;margin-top:4px}
+.brand .sub{font-size:.7rem;color:#1e2e3e;margin-top:4px;letter-spacing:2px}
+.wcard{background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:28px;max-width:450px;width:100%}
+.wcard h2{font-size:1.12rem;color:var(--gold);margin-bottom:11px;text-align:center;letter-spacing:1px}
+.wcard>p{color:var(--dim);font-size:.84rem;line-height:1.72;text-align:center;margin-bottom:16px}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:15px}
+.ibox{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 4px;text-align:center}
+.ibox .n{font-size:1.35rem;font-weight:900;color:var(--gold)}
+.ibox .l{font-size:.62rem;color:var(--dim);margin-top:2px}
+.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.sbox{background:var(--panel);border-left:3px solid;border-radius:0 8px 8px 0;padding:8px 12px}
+.sbox.eng{border-color:var(--eng)}.sbox.mat{border-color:var(--mat)}
+.sbox.sci{border-color:var(--sci)}.sbox.gk{border-color:var(--gk)}
+.sbox .sl{font-size:.62rem;color:var(--dim);letter-spacing:1px}
+.sbox .sv{font-size:.85rem;font-weight:700;margin-top:2px}
+.topicbox{background:#06100a;border:1px solid #0e2a14;border-radius:8px;
+  padding:9px 12px;margin-bottom:16px;font-size:.74rem;color:#2a5a2a;line-height:1.7}
+.topicbox strong{color:#3a8a3a;display:block;margin-bottom:4px;font-size:.76rem}
+.namein{width:100%;padding:12px 14px;background:var(--panel);border:1.5px solid var(--border);
+  border-radius:9px;color:var(--text);font-size:.95rem;outline:none;margin-bottom:12px;transition:border .2s}
+.namein:focus{border-color:var(--gold)}
+.startbtn{width:100%;padding:13px;background:var(--green);color:#fff;border:none;
+  border-radius:10px;font-size:.97rem;font-weight:900;cursor:pointer;letter-spacing:1px;
+  transition:all .2s;touch-action:manipulation}
+.startbtn:hover:not(:disabled){background:#15803d}
+.startbtn:disabled{background:#0d1e0d;color:#2a3a2a;cursor:not-allowed}
+
+/* ── QUIZ ── */
+#quizScreen{justify-content:flex-start;padding:0}
+.qhdr{width:100%;background:#050c14;border-bottom:1px solid var(--border);
+  padding:10px 14px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:20}
+.qhdr .htitle{font-size:.73rem;font-weight:900;color:var(--gold);letter-spacing:2px}
+.qhdr .hsub{font-size:.67rem;color:var(--dim);margin-top:1px}
+.timer{background:var(--panel);border:1.5px solid var(--border);border-radius:7px;
+  padding:5px 13px;font-size:.92rem;font-weight:900;color:var(--gold);
+  font-variant-numeric:tabular-nums;min-width:66px;text-align:center}
+.timer.red{color:var(--wrong);border-color:var(--wrong);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.pbar{width:100%;height:3px;background:#0a1420}
+.pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .3s}
+
+.qbody{width:100%;max-width:640px;margin:0 auto;padding:18px 14px 60px}
+.qmeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.qnum{font-size:.72rem;color:var(--dim);letter-spacing:.5px;font-weight:700}
+.qtag{font-size:.65rem;padding:3px 9px;border-radius:20px;font-weight:800;letter-spacing:1px}
+.qtag.english{background:#0d2540;color:#60a5fa}
+.qtag.math{background:#201800;color:#fbbf24}
+.qtag.science{background:#041a0e;color:#34d399}
+.qtag.general{background:#160a2e;color:#c4b5fd}
+
+.qtext{font-size:1.04rem;line-height:1.74;margin-bottom:18px;color:var(--text);font-weight:500}
+.options{display:flex;flex-direction:column;gap:9px}
+.opt{padding:11px 14px;background:var(--panel);border:1.5px solid var(--border);
+  border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:11px;
+  font-size:.9rem;transition:all .15s;user-select:none;touch-action:manipulation}
+.opt:active{transform:scale(.99)}
+.opt:hover:not(.locked){background:#0a1a2c;border-color:var(--blue)}
+.opt .lbl{width:27px;height:27px;border-radius:50%;background:var(--border);
+  display:flex;align-items:center;justify-content:center;font-weight:900;
+  font-size:.78rem;flex-shrink:0;color:var(--dim)}
+.opt.chosen{border-color:var(--blue);background:#081828}.opt.chosen .lbl{background:var(--blue);color:#fff}
+.opt.show-correct{border-color:var(--correct);background:#041408}
+.opt.show-correct .lbl{background:var(--correct);color:#fff}
+.opt.show-wrong{border-color:var(--wrong);background:#140404}
+.opt.show-wrong .lbl{background:var(--wrong);color:#fff}
+
+.navrow{display:flex;gap:8px;margin-top:18px}
+.nbtn{flex:1;padding:10px;border:1.5px solid var(--border);border-radius:8px;
+  background:var(--card);color:var(--text);cursor:pointer;font-size:.86rem;
+  font-weight:700;transition:all .15s;touch-action:manipulation}
+.nbtn:disabled{opacity:.2;cursor:not-allowed}
+.nbtn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.nbtn.sub{background:#3a1200;border-color:#b45309;color:#fde68a}
+
+.qgwrap{margin-top:20px;border-top:1px solid var(--border);padding-top:12px}
+.qgtitle{font-size:.68rem;color:var(--dim);letter-spacing:1px;margin-bottom:8px;font-weight:700}
+.qgrid{display:flex;flex-wrap:wrap;gap:5px}
+.qgb{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);
+  background:var(--panel);color:var(--dim);font-size:.72rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-weight:700;transition:all .1s}
+.qgb.ans{background:#081828;border-color:var(--blue);color:var(--blue)}
+.qgb.cur{border-color:var(--gold);color:var(--gold);background:#100e00}
+.qgb.cg{background:#041408;border-color:var(--correct);color:var(--correct)}
+.qgb.wg{background:#140404;border-color:var(--wrong);color:var(--wrong)}
+
+/* ── WHATSAPP REDIRECT SCREEN ── */
+#waScreen{background:var(--bg)}
+.wacard{background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:32px 28px;max-width:420px;width:100%;text-align:center}
+.wacard .waicon{font-size:4rem;margin-bottom:16px}
+.wacard h2{font-size:1.3rem;color:var(--wa);margin-bottom:8px;font-weight:900}
+.wacard p{color:var(--dim);font-size:.87rem;line-height:1.72;margin-bottom:6px}
+.wacard .countdown{font-size:2.5rem;font-weight:900;color:var(--gold);margin:18px 0;
+  font-variant-numeric:tabular-nums}
+.wacard .countdown span{font-size:.8rem;color:var(--dim);display:block;font-weight:400}
+.wabtn{display:block;width:100%;padding:14px;background:var(--wa);color:#fff;
+  border:none;border-radius:11px;font-size:1rem;font-weight:900;cursor:pointer;
+  text-decoration:none;margin-top:6px;letter-spacing:.5px;transition:all .2s}
+.wabtn:hover{background:#1da851;transform:translateY(-1px)}
+.skipbtn{background:none;border:1px solid var(--border);color:var(--dim);
+  width:100%;padding:10px;border-radius:8px;font-size:.82rem;cursor:pointer;
+  margin-top:10px;transition:all .2s}
+.skipbtn:hover{border-color:var(--blue);color:var(--text)}
+
+/* ── RESULT ── */
+#resultScreen{padding:20px}
+.rcard{background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:28px;max-width:480px;width:100%;text-align:center}
+.rcard h2{font-size:1.3rem;color:var(--gold);letter-spacing:2px}
+.rcand{font-size:.78rem;color:var(--dim);margin-top:3px;margin-bottom:16px}
+.circle{width:116px;height:116px;border-radius:50%;margin:0 auto 13px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:4px solid;font-weight:900}
+.circle.pass{border-color:var(--correct);background:#030b05}
+.circle.fail{border-color:var(--wrong);background:#0b0303}
+.circle .big{font-size:1.95rem;line-height:1}
+.circle .sm{font-size:.7rem;color:var(--dim);margin-top:2px}
+.grade{font-size:.95rem;font-weight:700;margin-bottom:13px;line-height:1.45}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0}
+.ss{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 4px}
+.ss .n{font-size:1.45rem;font-weight:900}.ss .l{font-size:.65rem;color:var(--dim);margin-top:2px}
+.ss.c .n{color:var(--correct)}.ss.w .n{color:var(--wrong)}.ss.s .n{color:var(--gold)}
+.bdown{margin:12px 0;text-align:left}
+.bdown h4{font-size:.68rem;color:var(--dim);letter-spacing:1px;margin-bottom:8px;font-weight:800}
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bname{font-size:.72rem;width:60px;color:var(--dim);text-align:right}
+.bbar{flex:1;height:6px;background:#0a1420;border-radius:3px;overflow:hidden}
+.bfill{height:100%;border-radius:3px;transition:width .7s ease}
+.bfill.english{background:var(--eng)}.bfill.math{background:var(--mat)}
+.bfill.science{background:var(--sci)}.bfill.general{background:var(--gk)}
+.bpct{font-size:.72rem;font-weight:800;width:32px;text-align:right}
+.advice{background:var(--panel);border-left:3px solid var(--gold);padding:11px 13px;
+  border-radius:0 8px 8px 0;font-size:.79rem;color:var(--dim);text-align:left;
+  line-height:1.68;margin:12px 0}
+.rbtns{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.rbtn{padding:12px;border-radius:9px;font-size:.92rem;font-weight:800;cursor:pointer;
+  border:none;transition:all .15s;touch-action:manipulation}
+.rbtn.g{background:var(--green);color:#fff}.rbtn.g:hover{background:#15803d}
+.rbtn.w{background:var(--wa);color:#fff}.rbtn.w:hover{background:#1da851}
+.rbtn.b{background:var(--card);color:var(--text);border:1.5px solid var(--border)}
+.rbtn.b:hover{background:#0a1a2c}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;
+  display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:24px;max-width:330px;width:100%;text-align:center}
+.modal h3{font-size:1rem;color:var(--gold);margin-bottom:8px}
+.modal p{font-size:.83rem;color:var(--dim);line-height:1.65;margin-bottom:17px}
+.mbtns{display:flex;gap:8px}
+.mbtns button{flex:1;padding:11px;border-radius:8px;font-size:.88rem;font-weight:700;cursor:pointer;border:none}
+.mcancel{background:var(--panel);color:var(--text);border:1px solid var(--border)!important}
+.mconfirm{background:var(--green);color:#fff}
+
+@media(max-width:420px){
+  .brand h1{font-size:1.7rem}.wcard{padding:20px 13px}
+  .igrid{grid-template-columns:repeat(2,1fr)}.qtext{font-size:.97rem}
+  .rcard{padding:20px 12px}.wacard{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ WELCOME ══ -->
+<div id="welcomeScreen" class="screen active">
+  <div class="install-bar" id="installBanner" style="display:none">
+    <div class="itxt"><strong>📱 Install as App</strong>Tap below to add to your home screen — works offline!</div>
+    <button class="ibtn" onclick="installApp()">Install</button>
+  </div>
+  <div class="brand">
+    <h1>🎓 UNILORIN</h1>
+    <p>POST-UTME PRACTICE TEST</p>
+    <div class="sub">HARD MODE — crafted by avic ✦ 2026</div>
+  </div>
+  <div class="wcard">
+    <h2>READY TO BE TESTED?</h2>
+    <p>50 hard questions, randomly picked for <strong>you alone</strong>. Every candidate gets a unique set. <strong>Answers revealed only after you submit.</strong></p>
+    <div class="igrid">
+      <div class="ibox"><div class="n">50</div><div class="l">Questions</div></div>
+      <div class="ibox"><div class="n">15</div><div class="l">Minutes</div></div>
+      <div class="ibox"><div class="n">4</div><div class="l">Options</div></div>
+      <div class="ibox"><div class="n">50%</div><div class="l">Pass Mark</div></div>
+    </div>
+    <div class="subgrid">
+      <div class="sbox eng"><div class="sl">ENGLISH LANGUAGE</div><div class="sv" style="color:var(--eng)">~45% · 22–23 Qs</div></div>
+      <div class="sbox mat"><div class="sl">MATHEMATICS</div><div class="sv" style="color:var(--mat)">~20% · 10 Qs</div></div>
+      <div class="sbox sci"><div class="sl">SCIENCE</div><div class="sv" style="color:var(--sci)">~18% · 9 Qs</div></div>
+      <div class="sbox gk"><div class="sl">GENERAL KNOWLEDGE</div><div class="sv" style="color:var(--gk)">~16% · 8 Qs</div></div>
+    </div>
+    <div class="topicbox">
+      <strong>⚡ Topics Covered (Hard Level Only)</strong>
+      Adjectival Clause • Adverbial Clause • Noun Clause • Participial Phrase • Gerund Phrase • Infinitive Phrase • Prepositional Phrase • Appositive Phrase • Figures of Speech • Concord • Reported Speech • Subjunctive Mood • Hard Synonyms/Antonyms • Quadratic Equations • Probability • Log & Indices • Compound Interest • Boyle's Law • Electrolysis • Cell Biology & more
+    </div>
+    <input class="namein" id="nameIn" type="text" placeholder="Enter your full name to begin…" maxlength="60" autocomplete="off">
+    <button class="startbtn" id="startBtn" disabled onclick="startExam()">START EXAM →</button>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div id="quizScreen" class="screen">
+  <div class="qhdr">
+    <div>
+      <div class="htitle">UNILORIN POST-UTME</div>
+      <div class="hsub" id="candLabel"></div>
+    </div>
+    <div class="timer" id="timerEl">15:00</div>
+  </div>
+  <div class="pbar"><div class="pfill" id="pfill" style="width:2%"></div></div>
+  <div class="qbody">
+    <div class="qmeta">
+      <div class="qnum" id="qnum">Question 1 of 50</div>
+      <div class="qtag" id="qtag">ENGLISH</div>
+    </div>
+    <div class="qtext" id="qtext"></div>
+    <div class="options" id="opts"></div>
+    <div class="navrow">
+      <button class="nbtn" id="prevBtn" onclick="nav(-1)" disabled>← Prev</button>
+      <button class="nbtn pri" onclick="nav(1)">Next →</button>
+      <button class="nbtn sub" onclick="openModal()">Submit ✓</button>
+    </div>
+    <div class="qgwrap">
+      <div class="qgtitle">NAVIGATOR — tap any number to jump</div>
+      <div class="qgrid" id="qgrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RESULT ══ -->
+<div id="resultScreen" class="screen">
+  <div class="rcard">
+    <h2>EXAM COMPLETE</h2>
+    <div class="rcand" id="rcand"></div>
+    <div class="circle" id="circle">
+      <div class="big" id="bigPct">0%</div>
+      <div class="sm">Score</div>
+    </div>
+    <div class="grade" id="gradeEl"></div>
+    <div class="sgrid">
+      <div class="ss c"><div class="n" id="nC">0</div><div class="l">Correct</div></div>
+      <div class="ss w"><div class="n" id="nW">0</div><div class="l">Wrong</div></div>
+      <div class="ss s"><div class="n" id="nS">0</div><div class="l">Skipped</div></div>
+    </div>
+    <div class="bdown">
+      <h4>PERFORMANCE BY SUBJECT</h4>
+      <div class="brow"><div class="bname">English</div><div class="bbar"><div class="bfill english" id="bE" style="width:0%"></div></div><div class="bpct" id="pE" style="color:var(--eng)">0%</div></div>
+      <div class="brow"><div class="bname">Maths</div><div class="bbar"><div class="bfill math" id="bM" style="width:0%"></div></div><div class="bpct" id="pM" style="color:var(--mat)">0%</div></div>
+      <div class="brow"><div class="bname">Science</div><div class="bbar"><div class="bfill science" id="bSc" style="width:0%"></div></div><div class="bpct" id="pSc" style="color:var(--sci)">0%</div></div>
+      <div class="brow"><div class="bname">General</div><div class="bbar"><div class="bfill general" id="bG" style="width:0%"></div></div><div class="bpct" id="pG" style="color:var(--gk)">0%</div></div>
+    </div>
+    <div class="advice" id="adviceEl"></div>
+    <div class="rbtns">
+      <button class="rbtn g" onclick="retake()">🔄 Try Again (New Questions)</button>
+      <button class="rbtn b" onclick="reviewMode()">📋 Review All Answers</button>
+      <button class="rbtn w" onclick="goToWA()">💬 Join WhatsApp Study Group</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WHATSAPP REDIRECT ══ -->
+<div id="waScreen" class="screen">
+  <div class="wacard">
+    <div class="waicon">🎉</div>
+    <h2>Join the Study Group!</h2>
+    <p>Great job completing the exam! Join our <strong style="color:#25D366">UNILORIN Post-UTME WhatsApp group</strong> for more practice questions, tips, and support from other candidates.</p>
+    <div class="countdown" id="waCount">5<span>seconds until redirect…</span></div>
+    <a class="wabtn" id="waLink" href="https://chat.whatsapp.com/FXdU7Y3yidi8bC9EaZUZdV" target="_blank">
+      💬 Open WhatsApp Group Now
+    </a>
+    <button class="skipbtn" onclick="show('resultScreen')">← Back to Results</button>
+  </div>
+</div>
+
+<!-- ══ SUBMIT MODAL ══ -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <h3>Submit Exam?</h3>
+    <p id="modalMsg">Once submitted, all correct answers will be revealed.</p>
+    <div class="mbtns">
+      <button class="mcancel" onclick="closeModal()" style="background:var(--panel);color:var(--text);border:1px solid var(--border)">Go Back</button>
+      <button class="mconfirm" onclick="finishExam()">Yes, Submit ✓</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const POOLS={"english": [{"q": "Identify the ADJECTIVAL CLAUSE in: 'The woman who teaches us Biology is very strict.'", "a": "The woman", "b": "who teaches us Biology", "c": "is very strict", "d": "teaches us Biology", "ans": "B"}, {"q": "Which underlined part is an ADVERBIAL CLAUSE? 'She screamed because she was frightened.'", "a": "She screamed", "b": "was frightened", "c": "because she was frightened", "d": "she was frightened", "ans": "C"}, {"q": "Identify the NOUN CLAUSE in: 'What she said surprised everyone in the room.'", "a": "surprised everyone", "b": "in the room", "c": "What she said", "d": "everyone in the room", "ans": "C"}, {"q": "The phrase 'Running at full speed' in 'Running at full speed, he reached the bus' is a:", "a": "Gerund phrase", "b": "Infinitive phrase", "c": "Participial phrase", "d": "Prepositional phrase", "ans": "C"}, {"q": "In 'To pass the examination was his only goal', the underlined phrase 'To pass the examination' is:", "a": "Gerund phrase", "b": "Infinitive phrase", "c": "Adjectival phrase", "d": "Appositive phrase", "ans": "B"}, {"q": "'Swimming is my favourite hobby.' The word 'Swimming' in this sentence is a:", "a": "Present participle", "b": "Verb", "c": "Gerund", "d": "Adjective", "ans": "C"}, {"q": "Identify the PREPOSITIONAL PHRASE in: 'The keys are on the table near the window.'", "a": "The keys are", "b": "on the table", "c": "near the window", "d": "Both B and C", "ans": "D"}, {"q": "'Wole Soyinka, the Nobel laureate, spoke brilliantly.' The phrase 'the Nobel laureate' is:", "a": "Adjectival phrase", "b": "Appositive phrase", "c": "Participial phrase", "d": "Adverbial phrase", "ans": "B"}, {"q": "Which sentence contains a SUBORDINATE CLAUSE?", "a": "The boy ran fast", "b": "She sang and danced", "c": "Although it rained, we went out", "d": "He ate and slept", "ans": "C"}, {"q": "In 'The man standing at the gate is my uncle', the phrase 'standing at the gate' is:", "a": "A noun clause", "b": "An adverbial clause", "c": "A participial phrase modifying 'man'", "d": "A gerund phrase", "ans": "C"}, {"q": "'Neither the students nor the teacher _____ ready.' Choose the correct verb.", "a": "are", "b": "were", "c": "is", "d": "have been", "ans": "C"}, {"q": "She said she _____ go to the market the following day. (Reported speech)", "a": "will", "b": "would", "c": "shall", "d": "should", "ans": "B"}, {"q": "'The committee have reached their decision.' This sentence demonstrates:", "a": "Error in subject-verb agreement", "b": "Collective noun used with plural verb (British usage)", "c": "Wrong tense", "d": "Wrong pronoun", "ans": "B"}, {"q": "Identify the FIGURE OF SPEECH: 'The classroom was a graveyard after the exam results.'", "a": "Simile", "b": "Hyperbole", "c": "Metaphor", "d": "Personification", "ans": "C"}, {"q": "'The thunderstorm roared and growled all night.' This is an example of:", "a": "Metaphor", "b": "Personification", "c": "Simile", "d": "Litotes", "ans": "B"}, {"q": "'I have told you a million times!' This is an example of:", "a": "Irony", "b": "Hyperbole", "c": "Understatement", "d": "Oxymoron", "ans": "B"}, {"q": "'It was not the best day of his life' — when used to mean 'it was a terrible day', this is:", "a": "Litotes", "b": "Paradox", "c": "Antithesis", "d": "Synecdoche", "ans": "A"}, {"q": "'Make hay while the sun shines.' The grammatical mood of this sentence is:", "a": "Indicative", "b": "Interrogative", "c": "Imperative", "d": "Subjunctive", "ans": "C"}, {"q": "'If I were the president, I would build more schools.' The verb form used is:", "a": "Simple past", "b": "Subjunctive mood", "c": "Conditional present", "d": "Past continuous", "ans": "B"}, {"q": "Change to indirect speech: He said, 'I am reading my book now.'", "a": "He said he is reading his book now", "b": "He said he was reading his book then", "c": "He said he read his book", "d": "He said I am reading my book", "ans": "B"}, {"q": "'The more you read, the wiser you become.' This sentence is:", "a": "A compound sentence", "b": "A simple sentence with comparison", "c": "A complex sentence with correlative conjunctions", "d": "A compound-complex sentence", "ans": "C"}, {"q": "In the sentence 'He works hard so that he can pass', 'so that he can pass' is:", "a": "Adjectival clause", "b": "Adverbial clause of purpose", "c": "Noun clause", "d": "Adverbial clause of result", "ans": "B"}, {"q": "Identify the error: 'One of the students have submitted their assignment.'", "a": "One of the students", "b": "have submitted", "c": "their assignment", "d": "No error", "ans": "B"}, {"q": "'The rich should help the poor.' Here 'the rich' and 'the poor' are:", "a": "Adjectives functioning as nouns", "b": "Nouns", "c": "Pronouns", "d": "Adverbs", "ans": "A"}, {"q": "Which option correctly uses a RELATIVE PRONOUN?", "a": "The book which I read it was interesting", "b": "The book that I read was interesting", "c": "The book whom I read was interesting", "d": "The book who I read was interesting", "ans": "B"}, {"q": "'The president, together with his ministers, _____ attending the summit.'", "a": "are", "b": "were", "c": "is", "d": "have been", "ans": "C"}, {"q": "Identify the OXYMORON:", "a": "Roaring silence", "b": "The sun rose quickly", "c": "Birds singing sweetly", "d": "Rain fell heavily", "ans": "A"}, {"q": "'Biting the bullet' is an idiom meaning:", "a": "Eating metal", "b": "Enduring a painful situation", "c": "Shooting a gun", "d": "Losing hope", "ans": "B"}, {"q": "Which option shows correct use of the APOSTROPHE?", "a": "The students books were torn", "b": "The students' books were torn", "c": "The student's books was torn", "d": "The students book's were torn", "ans": "B"}, {"q": "'Barely had she left when it started raining.' Identify the clause type of 'when it started raining'.", "a": "Noun clause", "b": "Adjectival clause", "c": "Adverbial clause of time", "d": "Relative clause", "ans": "C"}, {"q": "The word 'PELLUCID' means:", "a": "Opaque and dark", "b": "Translucently clear", "c": "Extremely loud", "d": "Rough in texture", "ans": "B"}, {"q": "Choose the word MOST OPPOSITE in meaning to LOQUACIOUS:", "a": "Talkative", "b": "Verbose", "c": "Taciturn", "d": "Garrulous", "ans": "C"}, {"q": "Select the correct synonym of PERFIDIOUS:", "a": "Loyal", "b": "Treacherous", "c": "Courageous", "d": "Honest", "ans": "B"}, {"q": "The word SYCOPHANT refers to someone who:", "a": "Speaks truthfully at all times", "b": "Flatters powerful people to gain favour", "c": "Studies ancient languages", "d": "Fights for justice", "ans": "B"}, {"q": "'He threw caution to the wind.' This means he:", "a": "Was very careful", "b": "Acted recklessly without thinking of risk", "c": "Controlled his emotions", "d": "Waited patiently", "ans": "B"}, {"q": "Choose the correct synonym of “meticulous”", "a": "Careless", "b": "Careful", "c": "Lazy", "d": "Weak", "ans": "B"}, {"q": "The boy was accused ___ stealing the money.", "a": "of", "b": "for", "c": "by", "d": "with", "ans": "A"}, {"q": "Identify the correct sentence", "a": "She don’t like rice", "b": "She doesn’t likes rice", "c": "She doesn’t like rice", "d": "She not like rice", "ans": "C"}, {"q": "The teacher, as well as the students, ___ present.", "a": "are", "b": "were", "c": "is", "d": "be", "ans": "C"}, {"q": "Demand is", "a": "Desire only", "b": "Desire + ability to pay", "c": "Supply of goods", "d": "Production level", "ans": "B"}, {"q": "Odd one out:", "a": "Apple", "b": "Orange", "c": "Mango", "d": "Car", "ans": "D"}, {"q": "Choose the correct number: 2, 4, 8, 16, ?", "a": "18", "b": "24", "c": "32", "d": "36", "ans": "C"}, {"q": "10 ÷ 2 × 5 =", "a": "5", "b": "10", "c": "25", "d": "50", "ans": "B"}, {"q": "Choose correct spelling", "a": "Accomodation", "b": "Accommodation", "c": "Acommodation", "d": "Accomadation", "ans": "B"}, {"q": "Antonym of “generous”", "a": "Kind", "b": "Selfish", "c": "Honest", "d": "Friendly", "ans": "B"}, {"q": "The plural of ox is", "a": "Oxes", "b": "Oxen", "c": "Oxi", "d": "Oxesn", "ans": "B"}, {"q": "The opposite of “expand” is", "a": "Grow", "b": "Increase", "c": "Contract", "d": "Extend", "ans": "C"}, {"q": "The boiling point of water is", "a": "50°C", "b": "75°C", "c": "100°C", "d": "150°C", "ans": "C"}], "math": [{"q": "If log₂8 + log₂x = 5, find x.", "a": "2", "b": "4", "c": "8", "d": "16", "ans": "B"}, {"q": "Solve for x: 3x² - 5x - 2 = 0", "a": "x = 2 or x = -1/3", "b": "x = -2 or x = 1/3", "c": "x = 2 or x = 1/3", "d": "x = -2 or x = -1/3", "ans": "A"}, {"q": "Find the sum of the first 10 terms of the arithmetic sequence: 3, 7, 11, 15...", "a": "195", "b": "210", "c": "220", "d": "230", "ans": "B"}, {"q": "If ³P₂ = n, find n. (Permutation)", "a": "3", "b": "6", "c": "9", "d": "12", "ans": "B"}, {"q": "A box contains 5 red and 3 blue balls. If two balls are drawn at random, what is the probability both are red?", "a": "5/14", "b": "10/28", "c": "5/28", "d": "15/56", "ans": "A"}, {"q": "Simplify: (2³ × 2⁵) ÷ 2⁴", "a": "2²", "b": "2³", "c": "2⁴", "d": "2⁶", "ans": "C"}, {"q": "Find the value of x if 2^(x+1) = 32", "a": "3", "b": "4", "c": "5", "d": "6", "ans": "B"}, {"q": "The compound interest on ₦10,000 for 2 years at 10% per annum is:", "a": "₦2,000", "b": "₦2,100", "c": "₦1,900", "d": "₦2,200", "ans": "B"}, {"q": "If a matrix A = [[2,3],[1,4]], find the determinant of A.", "a": "5", "b": "8", "c": "11", "d": "14", "ans": "A"}, {"q": "In how many ways can the letters of the word 'MATHS' be arranged?", "a": "60", "b": "100", "c": "120", "d": "240", "ans": "C"}, {"q": "The range of the data set {4, 7, 2, 9, 13, 1, 8} is:", "a": "10", "b": "11", "c": "12", "d": "13", "ans": "C"}, {"q": "If sin θ = 3/5, find cos θ (θ is acute).", "a": "4/5", "b": "3/4", "c": "5/4", "d": "5/3", "ans": "A"}, {"q": "Solve: |2x - 3| = 7", "a": "x = 5 or x = -2", "b": "x = 5 or x = 2", "c": "x = -5 or x = 2", "d": "x = -5 or x = -2", "ans": "A"}, {"q": "The nth term of a GP is 3 × 2^(n-1). Find the 5th term.", "a": "24", "b": "36", "c": "48", "d": "96", "ans": "C"}, {"q": "If 3x ≡ 6 (mod 9), find x.", "a": "1", "b": "2", "c": "3", "d": "0", "ans": "B"}, {"q": "Choose the word opposite in meaning to “scarce”", "a": "Rare", "b": "Plentiful", "c": "Limited", "d": "Small", "ans": "B"}, {"q": "Simplify: 2x + 5 = 11", "a": "x = 2", "b": "x = 3", "c": "x = 4", "d": "x = 5", "ans": "B"}, {"q": "Find the mean of: 2, 4, 6, 8, 10", "a": "4", "b": "5", "c": "6", "d": "7", "ans": "C"}, {"q": "If 3x = 27, find x", "a": "6", "b": "7", "c": "8", "d": "9", "ans": "D"}, {"q": "Simplify: 5² × 5³", "a": "5⁵", "b": "5⁶", "c": "5⁷", "d": "5⁸", "ans": "A"}, {"q": "Speed is defined as", "a": "Distance/time", "b": "Time/distance", "c": "Mass/volume", "d": "Force/mass", "ans": "A"}, {"q": "Work is done when", "a": "Force causes displacement", "b": "Force is applied only", "c": "Energy is destroyed", "d": "Mass increases", "ans": "A"}, {"q": "Scarcity means", "a": "Abundance", "b": "Limited resources", "c": "Free goods", "d": "Excess supply", "ans": "B"}, {"q": "Inflation means", "a": "Fall in prices", "b": "Rise in prices", "c": "Stable prices", "d": "No prices", "ans": "B"}, {"q": "Opportunity cost is", "a": "Free goods", "b": "Next best alternative forgone", "c": "Total profit", "d": "Total loss", "ans": "B"}, {"q": "Democracy means", "a": "Rule by king", "b": "Rule by military", "c": "Rule by the people", "d": "Rule by judges", "ans": "C"}, {"q": "3, 6, 12, 24, ?", "a": "30", "b": "36", "c": "48", "d": "60", "ans": "C"}, {"q": "The chemical symbol for Iron is", "a": "Ir", "b": "Fe", "c": "In", "d": "I", "ans": "B"}, {"q": "What is 15% of 300?", "a": "30", "b": "40", "c": "45", "d": "50", "ans": "C"}, {"q": "A triangle has how many sides?", "a": "2", "b": "3", "c": "4", "d": "5", "ans": "B"}, {"q": "Which is a renewable energy source?", "a": "Coal", "b": "Oil", "c": "Solar", "d": "Gas", "ans": "C"}], "science": [{"q": "Which law states that 'the pressure of a fixed mass of gas is inversely proportional to its volume at constant temperature'?", "a": "Charles' Law", "b": "Boyle's Law", "c": "Dalton's Law", "d": "Gay-Lussac's Law", "ans": "B"}, {"q": "The process by which plants manufacture food using light energy is called:", "a": "Photolysis", "b": "Photorespiration", "c": "Photosynthesis", "d": "Chemosynthesis", "ans": "C"}, {"q": "In an electrolytic cell, oxidation occurs at the:", "a": "Cathode", "b": "Anode", "c": "Electrolyte", "d": "Battery terminal", "ans": "B"}, {"q": "The pH of a neutral solution at 25°C is:", "a": "0", "b": "5", "c": "7", "d": "14", "ans": "C"}, {"q": "Which organelle is responsible for protein synthesis in a cell?", "a": "Mitochondria", "b": "Ribosome", "c": "Golgi apparatus", "d": "Lysosome", "ans": "B"}, {"q": "An object is thrown vertically upward with velocity 20 m/s. How long does it take to reach maximum height? (g = 10 m/s²)", "a": "1s", "b": "2s", "c": "4s", "d": "10s", "ans": "B"}, {"q": "The valency of nitrogen in HNO₃ is:", "a": "3", "b": "4", "c": "5", "d": "2", "ans": "C"}, {"q": "Which type of bond is present in NaCl?", "a": "Covalent bond", "b": "Metallic bond", "c": "Ionic bond", "d": "Hydrogen bond", "ans": "C"}, {"q": "Ohm's Law states that current is:", "a": "Directly proportional to resistance", "b": "Inversely proportional to voltage", "c": "Directly proportional to voltage at constant resistance", "d": "Equal to voltage times resistance", "ans": "C"}, {"q": "Which process separates a mixture of two miscible liquids with different boiling points?", "a": "Filtration", "b": "Crystallisation", "c": "Fractional distillation", "d": "Chromatography", "ans": "C"}, {"q": "SI unit of force is", "a": "Joule", "b": "Newton", "c": "Watt", "d": "Pascal", "ans": "B"}, {"q": "A body in motion will remain in motion unless acted upon by", "a": "Gravity", "b": "Force", "c": "Friction", "d": "Pressure", "ans": "C"}, {"q": "The instrument used to measure temperature is", "a": "Ammeter", "b": "Thermometer", "c": "Barometer", "d": "Hygrometer", "ans": "B"}, {"q": "The atomic number represents", "a": "Neutrons", "b": "Protons", "c": "Electrons + neutrons", "d": "Mass number", "ans": "B"}, {"q": "Water is a", "a": "Element", "b": "Compound", "c": "Mixture", "d": "Gas", "ans": "B"}, {"q": "pH of acid is", "a": "Greater than 7", "b": "Equal to 7", "c": "Less than 7", "d": "Zero", "ans": "C"}, {"q": "Oxygen has atomic number", "a": "6", "b": "7", "c": "8", "d": "9", "ans": "C"}, {"q": "NaCl is", "a": "Acid", "b": "Base", "c": "Salt", "d": "Oxide", "ans": "C"}, {"q": "The powerhouse of the cell is", "a": "Nucleus", "b": "Ribosome", "c": "Mitochondria", "d": "Cytoplasm", "ans": "C"}, {"q": "Photosynthesis occurs in", "a": "Roots", "b": "Leaves", "c": "Stem", "d": "Flower", "ans": "B"}, {"q": "Blood is pumped by the", "a": "Brain", "b": "Liver", "c": "Heart", "d": "Kidney", "ans": "C"}, {"q": "The basic unit of life is", "a": "Tissue", "b": "Cell", "c": "Organ", "d": "System", "ans": "B"}, {"q": "Plants manufacture food using", "a": "Respiration", "b": "Photosynthesis", "c": "Digestion", "d": "Fermentation", "ans": "B"}, {"q": "Legislature makes", "a": "Laws", "b": "Goods", "c": "Soldiers", "d": "Money", "ans": "A"}, {"q": "CAT is to KITTY as DOG is to", "a": "Puppy", "b": "Pack", "c": "Kennel", "d": "Bark", "ans": "A"}, {"q": "Light travels fastest in", "a": "Water", "b": "Air", "c": "Vacuum", "d": "Glass", "ans": "C"}, {"q": "H₂SO₄ is", "a": "Hydrochloric acid", "b": "Sulphuric acid", "c": "Nitric acid", "d": "Carbonic acid", "ans": "B"}, {"q": "The largest organ in the body is", "a": "Liver", "b": "Heart", "c": "Skin", "d": "Lung", "ans": "C"}, {"q": "He is good ___ Mathematics", "a": "in", "b": "at", "c": "on", "d": "for", "ans": "B"}, {"q": "1 mole of gas contains", "a": "6.02 × 10²³ particles", "b": "3.02 × 10²³", "c": "1.02 × 10²³", "d": "9.02 × 10²³", "ans": "A"}, {"q": "The SI unit of electric current is", "a": "Volt", "b": "Ohm", "c": "Ampere", "d": "Watt", "ans": "C"}, {"q": "Sound travels fastest in", "a": "Air", "b": "Water", "c": "Steel", "d": "Vacuum", "ans": "C"}, {"q": "HCl is", "a": "Acid", "b": "Base", "c": "Salt", "d": "Oxide", "ans": "A"}, {"q": "DNA is found in", "a": "Ribosome", "b": "Nucleus", "c": "Cytoplasm", "d": "Vacuole", "ans": "B"}], "general": [{"q": "The University of Ilorin was established in:", "a": "1972", "b": "1975", "c": "1977", "d": "1980", "ans": "B"}, {"q": "JAMB stands for:", "a": "Joint Admissions and Matriculation Board", "b": "Joint Academic and Matriculation Bureau", "c": "Junior Admissions and Matriculation Board", "d": "Joint Assessment and Matriculation Board", "ans": "A"}, {"q": "The minimum JAMB score for admission into University of Ilorin is set by:", "a": "Federal Ministry of Education", "b": "JAMB alone", "c": "JAMB in conjunction with the institution", "d": "The university senate only", "ans": "C"}, {"q": "Which faculty is the largest in terms of number of departments at UNILORIN?", "a": "Faculty of Arts", "b": "Faculty of Engineering and Technology", "c": "Faculty of Sciences", "d": "Faculty of Education", "ans": "B"}, {"q": "Nigeria's current constitutional democracy operates under which system?", "a": "Parliamentary system", "b": "Presidential system", "c": "Monarchical system", "d": "Confederal system", "ans": "B"}, {"q": "The Niger River enters Nigeria from which country?", "a": "Cameroon", "b": "Mali", "c": "Guinea", "d": "Benin", "ans": "C"}, {"q": "Which Nigerian state is Ilorin the capital of?", "a": "Oyo", "b": "Niger", "c": "Kwara", "d": "Kogi", "ans": "C"}, {"q": "'Peer pressure' as a social phenomenon means:", "a": "Pressure from older adults", "b": "Influence from people of the same age group", "c": "Academic pressure from teachers", "d": "Work pressure from employers", "ans": "B"}, {"q": "What is 25% of 200?", "a": "25", "b": "50", "c": "75", "d": "100", "ans": "B"}, {"q": "Capital refers to", "a": "Human effort", "b": "Money and assets", "c": "Land only", "d": "Labour", "ans": "B"}, {"q": "Constitution is", "a": "Court law", "b": "Basic law of a country", "c": "Military order", "d": "Party manifesto", "ans": "B"}, {"q": "Executive implements", "a": "Laws", "b": "Games", "c": "Trade", "d": "Religion", "ans": "A"}, {"q": "A state must have", "a": "Army only", "b": "Government only", "c": "Population only", "d": "Defined territory", "ans": "D"}, {"q": "If ALL STUDENTS are BOYS, then", "a": "Some students are girls", "b": "No student is a boy", "c": "All students are boys", "d": "Some boys are not students", "ans": "C"}, {"q": "The capital of Nigeria is", "a": "Lagos", "b": "Abuja", "c": "Kano", "d": "Ibadan", "ans": "B"}]};
+const DIST={english:23,math:10,science:9,general:8};
+const TOTAL=50,TIME=15*60;
+const WA_URL="https://chat.whatsapp.com/FXdU7Y3yidi8bC9EaZUZdV";
+
+let exam=[],answers={},cur=0,secs=TIME,ticker=null,cname="",done=false,reviewing=false;
+let deferredPrompt=null;
+
+// ── PWA install prompt ──
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;
+  document.getElementById('installBanner').style.display='flex';
+});
+window.addEventListener('appinstalled',()=>{
+  document.getElementById('installBanner').style.display='none';
+});
+function installApp(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(()=>{
+    deferredPrompt=null;
+    document.getElementById('installBanner').style.display='none';
+  });
+}
+
+// ── Service Worker for offline ──
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('data:text/javascript,self.addEventListener("fetch",e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))))');
+}
+
+const $=id=>document.getElementById(id);
+const nameIn=$('nameIn'),startBtn=$('startBtn');
+nameIn.addEventListener('input',()=>startBtn.disabled=nameIn.value.trim().length<2);
+nameIn.addEventListener('keypress',e=>{if(e.key==='Enter'&&nameIn.value.trim().length>=2)startExam()});
+
+function shuffle(a){
+  const b=[...a];
+  for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}
+  return b;
+}
+
+function startExam(){
+  cname=nameIn.value.trim();if(cname.length<2)return;
+  exam=[];
+  for(const[subj,cnt]of Object.entries(DIST)){
+    shuffle(POOLS[subj]||[]).slice(0,Math.min(cnt,(POOLS[subj]||[]).length))
+      .forEach(q=>exam.push({...q,subject:subj}));
+  }
+  exam=shuffle(exam);
+  answers={};cur=0;secs=TIME;done=false;reviewing=false;
+  $('candLabel').textContent=cname;
+  show('quizScreen');buildGrid();render();startTimer();
+}
+
+function startTimer(){
+  clearInterval(ticker);
+  ticker=setInterval(()=>{
+    secs--;
+    const m=Math.floor(secs/60),s=secs%60;
+    const el=$('timerEl');
+    el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    el.className='timer'+(secs<120?' red':'');
+    if(secs<=0){clearInterval(ticker);finishExam();}
+  },1000);
+}
+
+function render(){
+  const q=exam[cur];
+  $('qnum').textContent=`Question ${cur+1} of ${exam.length} • Answered: ${Object.keys(answers).length}`;
+  $('pfill').style.width=`${((cur+1)/exam.length)*100}%`;
+  const tag=$('qtag');tag.textContent=q.subject.toUpperCase();tag.className='qtag '+q.subject;
+  $('qtext').textContent=q.q;
+  const ua=answers[cur],locked=done||reviewing;
+  const labels=['A','B','C','D'],vals=[q.a,q.b,q.c,q.d];
+  let html='';
+  vals.forEach((v,i)=>{
+    if(!v)return;const L=labels[i];
+    let cls='opt'+(locked?' locked':'');
+    if(locked){if(L===q.ans)cls+=' show-correct';else if(L===ua)cls+=' show-wrong';}
+    else if(L===ua)cls+=' chosen';
+    html+=`<div class="${cls}" onclick="pick('${L}')"><div class="lbl">${L}</div><div>${v}</div></div>`;
+  });
+  $('opts').innerHTML=html;
+  $('prevBtn').disabled=cur===0;
+  updateGrid();
+}
+
+function pick(L){
+  if(done||reviewing)return;
+  if(answers[cur]===L)delete answers[cur];else answers[cur]=L;
+  render();updateGrid();
+}
+function nav(d){const n=cur+d;if(n>=0&&n<exam.length){cur=n;render();window.scrollTo(0,0);}}
+
+function buildGrid(){
+  let h='';
+  for(let i=0;i<TOTAL;i++)h+=`<div class="qgb" id="gb${i}" onclick="jump(${i})">${i+1}</div>`;
+  $('qgrid').innerHTML=h;
+}
+function updateGrid(){
+  for(let i=0;i<exam.length;i++){
+    const el=$(`gb${i}`);if(!el)continue;
+    let cls='qgb';
+    if(done||reviewing){const ua=answers[i],ca=exam[i].ans;if(ua===ca)cls+=' cg';else if(ua)cls+=' wg';}
+    else if(answers[i])cls+=' ans';
+    if(i===cur)cls+=' cur';
+    el.className=cls;
+  }
+}
+function jump(i){cur=i;render();window.scrollTo(0,0);}
+
+function openModal(){
+  const un=TOTAL-Object.keys(answers).length;
+  $('modalMsg').textContent=un>0
+    ?`You have ${un} unanswered question(s). Submit anyway and see your score?`
+    :`All ${TOTAL} questions answered. Ready to submit?`;
+  $('modal').classList.add('show');
+}
+function closeModal(){$('modal').classList.remove('show');}
+
+function finishExam(){
+  closeModal();if(done)return;
+  done=true;clearInterval(ticker);
+  $('timerEl').textContent='✓ Done';
+
+  let correct=0,wrong=0,skipped=0;
+  const byS={english:{c:0,t:0},math:{c:0,t:0},science:{c:0,t:0},general:{c:0,t:0}};
+  exam.forEach((q,i)=>{
+    const ua=answers[i],s=q.subject;byS[s].t++;
+    if(!ua)skipped++;else if(ua===q.ans){correct++;byS[s].c++;}else wrong++;
+  });
+
+  const pct=Math.round((correct/TOTAL)*100),pass=pct>=50;
+  $('rcand').textContent='Candidate: '+cname;
+  $('bigPct').textContent=pct+'%';
+  $('circle').className='circle '+(pass?'pass':'fail');
+  $('nC').textContent=correct;$('nW').textContent=wrong;$('nS').textContent=skipped;
+
+  let g='';
+  if(pct>=80)g='🏆 Excellent! You are well-prepared for UNILORIN!';
+  else if(pct>=65)g='🌟 Very Good! A little more prep and you will nail it!';
+  else if(pct>=50)g='✅ You Passed — push higher, you can do it!';
+  else if(pct>=35)g='⚠️ Below Pass. Study your weak areas and try again.';
+  else g='❌ These were tough — keep studying, you will get there!';
+  $('gradeEl').textContent=g;
+
+  const map=[['english','bE','pE'],['math','bM','pM'],['science','bSc','pSc'],['general','bG','pG']];
+  map.forEach(([s,bar,pe])=>{
+    const d=byS[s],p=d.t?Math.round((d.c/d.t)*100):0;
+    setTimeout(()=>{$(bar).style.width=p+'%';},300);$(pe).textContent=p+'%';
+  });
+
+  const weakest=Object.entries(byS).sort((a,b)=>(a[1].c/Math.max(a[1].t,1))-(b[1].c/Math.max(b[1].t,1)))[0][0];
+  $('adviceEl').textContent=pct>=70
+    ?'💡 Great work! Review wrong answers carefully — especially clause types and phrase identification.'
+    :`💡 Your weakest area was ${weakest.toUpperCase()}. Focus on Grammar (clauses, phrases, figures of speech) and Mathematics (probability, quadratics, logs).`;
+
+  updateGrid();
+  show('resultScreen');
+  
+  // Auto-redirect to WhatsApp after 8 seconds
+  setTimeout(()=>startWARedirect(), 8000);
+}
+
+function startWARedirect(){
+  show('waScreen');
+  let count=5;
+  const el=$('waCount');
+  el.innerHTML=`${count}<span>seconds until redirect…</span>`;
+  const t=setInterval(()=>{
+    count--;
+    if(count<=0){
+      clearInterval(t);
+      window.location.href=WA_URL;
+    } else {
+      el.innerHTML=`${count}<span>seconds until redirect…</span>`;
+    }
+  },1000);
+}
+
+function goToWA(){window.location.href=WA_URL;}
+
+function reviewMode(){
+  reviewing=true;done=true;cur=0;
+  show('quizScreen');clearInterval(ticker);
+  $('timerEl').textContent='REVIEW';$('timerEl').className='timer';
+  render();updateGrid();
+}
+function retake(){clearInterval(ticker);show('welcomeScreen');}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
